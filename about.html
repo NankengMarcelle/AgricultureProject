@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À propos - Smart Agro</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Même CSS que historique.html (header + footer) – je ne le répète pas pour la brièveté */
+    /* Tu peux copier le <style> complet de la page historique ici */
+    .about-hero{background:linear-gradient(rgba(45,140,68,0.9),rgba(45,140,68,0.9)),url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2832') center/cover no-repeat;padding:6rem 2rem;color:white;text-align:center;}
+    .about-hero h1{font-size:3rem;margin-bottom:1rem;}
+    .mission{background:#e8f5e9;padding:3rem;border-radius:20px;margin:2rem 0;text-align:center;}
+    .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;margin-top:3rem;}
+    .team-member{background:white;padding:2rem;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.08);text-align:center;}
+    .team-member img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:1rem;}
+</style>
+</head>
+<body>
+<!-- Même header que les autres pages -->
+
+<div class="about-hero">
+    <h1>À propos de Smart Agro</h1>
+    <p>Une agriculture durable, intelligente et connectée pour tous</p>
+</div>
+
+<div class="container">
+    <div class="card">
+        <div class="mission">
+            <h2>Notre mission</h2>
+            <p style="font-size:1.2rem;max-width:800px;margin:1rem auto;">
+                Aider les agriculteurs à prendre les meilleures décisions grâce à l’intelligence artificielle, 
+                aux capteurs IoT et aux données satellitaires. Moins de gaspillage, plus de rendement, 
+                et une planète préservée.
+            </p>
+        </div>
+
+        <h2 style="text-align:center;margin:3rem 0 2rem;color:var(--green-dark);">Notre équipe</h2>
+        <div class="team">
+            <div class="team-member">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Marie">
+                <h3>Marie Dupont</h3>
+                <p>Agronome & Fondatrice</p>
+            </div>
+            <div class="team-member">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Lucas">
+                <h3>Lucas Martin</h3>
+                <p>Ingénieur IA</p>
+            </div>
+            <div class="team-member">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sophie">
+                <h3>Sophie Leroy</h3>
+                <p>Responsable produit</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Même footer que les autres pages -->
+</body>
+</html>

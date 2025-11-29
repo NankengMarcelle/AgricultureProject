@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prédiction de Culture - Smart Agro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #2d8c44;
+            --green-dark: #1a5c2b;
+            --green-light: #e8f5e9;
+            --gray: #f8fbf8;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--gray); color: #1e293b; line-height: 1.6; }
+
+        /* === HEADER === */
+        .main-header {
+            height: 76px;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .logo { display: flex; align-items: center; font-weight: 700; font-size: 26px; color: var(--green-dark); }
+        .logo img { height: 44px; margin-right: 14px; }
+        .search-bar { position: relative; width: 340px; }
+        .search-bar input { width: 100%; padding: 12px 44px 12px 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f1f5f9; outline: none; font-size: 15px; }
+        .search-bar i { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: #64748b; }
+        .menu { display: flex; gap: 32px; }
+        .menu a { color: #334155; text-decoration: none; font-weight: 500; position: relative; padding: 8px 0; }
+        .menu a:hover, .menu a.active { color: var(--green); }
+        .menu a::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 2px; background: var(--green); transition: 0.3s; transform: translateX(-50%); }
+        .menu a:hover::after, .menu a.active::after { width: 100%; }
+        .logout-btn {
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .logout-btn:hover { background: var(--green-dark); transform: translateY(-2px); }
+
+        /* === CONTENU === */
+        .container { max-width: 900px; margin: 3rem auto; padding: 0 2rem; }
+        .card { background: white; border-radius: 20px; padding: 3rem; box-shadow: 0 15px 40px rgba(0,0,0,0.08); text-align: center; }
+        h1 { font-size: 2.6rem; color: var(--green-dark); margin-bottom: 1rem; }
+        .subtitle { color: #64748b; font-size: 1.2rem; margin-bottom: 2.5rem; }
+        select { width: 100%; padding: 1rem 1.2rem; border: 2px solid #ddd; border-radius: 12px; font-size: 1.1rem; margin-bottom: 2rem; }
+        select:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 4px rgba(45,140,68,0.15); }
+        .btn-predict { background: var(--green); color: white; border: none; padding: 1.1rem 3rem; border-radius: 12px; font-size: 1.2rem; font-weight: 600; cursor: pointer; }
+        .btn-predict:hover { background: var(--green-dark); transform: translateY(-3px); }
+        .result { margin-top: 3rem; padding: 2.5rem; background: var(--green-light); border-radius: 16px; border-left: 6px solid var(--green); display: none; }
+        .best-culture { font-size: 2.4rem; font-weight: 700; color: var(--green-dark); margin: 1rem 0; }
+        .confidence { font-size: 1.3rem; color: var(--green-dark); margin-bottom: 1.5rem; }
+        .btn-reco { display: inline-block; background: white; color: var(--green-dark); padding: 1rem 2.5rem; border-radius: 12px; text-decoration: none; font-weight: 600; box-shadow: 0 6px 20px rgba(45,140,68,0.2); }
+        .btn-reco:hover { background: #f0f8f0; transform: translateY(-3px); }
+        .icon { font-size: 4.5rem; color: var(--green); margin-bottom: 1rem; }
+
+        /* === NOUVEAU FOOTER (100% comme ta capture) === */
+        .main-footer {
+            background: #1e4d2b;
+            color: white;
+            padding-top: 80px;
+            margin-top: 120px;
+        }
+        .footer-content {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 40px 60px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+        }
+        .footer-brand h3 { font-size: 26px; font-weight: 700; margin-bottom: 12px; }
+        .footer-brand p { opacity: 0.9; line-height: 1.7; margin-bottom: 20px; }
+        .social-links a {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 40px; height: 40px; background: rgba(255,255,255,0.15);
+            border-radius: 50%; margin-right: 10px; font-size: 18px; transition: 0.3s;color: white !important;
+        }
+        .social-links a:hover { background: rgba(255,255,255,0.25); transform: translateY(-3px); }
+        .footer-links h4 {
+            margin-bottom: 20px; position: relative; font-size: 18px; font-weight: 600;
+        }
+        .footer-links h4::after {
+            content: ''; position: absolute; bottom: -8px; left: 0; width: 40px; height: 3px;
+            background: #a5e6a3; border-radius: 2px;
+        }
+        .footer-links ul { list-style: none; }
+        .footer-links a { color: rgba(255,255,255,0.8); text-decoration: none; display: block; padding: 10px 0; transition: 0.3s; }
+        .footer-links a:hover { color: white; padding-left: 8px; }
+        .newsletter-form {
+            display: flex;
+            margin-top: 16px;
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 15px;
+        }
+        .newsletter-form button {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 0 22px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+        }
+        .footer-bottom {
+            background: rgba(0,0,0,0.2);
+            padding: 25px 40px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .footer-bottom-content {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .legal-links a { color: rgba(255,255,255,0.7); text-decoration: none; }
+        .legal-links a:hover { color: white; text-decoration: underline; }
+        .legal-links span { margin: 0 12px; opacity: 0.7; }
+
+        @media (max-width: 992px) { .footer-content { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 768px) { .footer-content { grid-template-columns: 1fr; text-align: center; } .footer-bottom-content { flex-direction: column; } }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="logo">
+        <img src="logo.png" alt="Smart Agro">
+        <span>Smart Agro</span>
+    </div>
+    <div class="search-bar">
+        <input type="text" placeholder="Rechercher une parcelle, capteur…">
+        <i class="fas fa-search"></i>
+    </div>
+    <nav class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="capteurs.html">Capteurs</a>
+        <a href="parcelles.html">Parcelles</a>
+        <a href="profil.html">Profil</a>
+        <a href="about.html">About Us</a>
+    </nav>
+    <button class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Déconnexion
+    </button>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h1>Prédiction de Culture</h1>
+        <p class="subtitle">Sélectionnez une parcelle → l’IA vous indique instantanément la meilleure culture</p>
+
+        <select id="parcelle">
+            <option value="">-- Sélectionner une parcelle --</option>
+            <option value="PK-01">PK-01 • Parcelle Nord</option>
+            <option value="PK-02">PK-02 • Parcelle Est</option>
+            <option value="PK-03">PK-03 • Parcelle Sud</option>
+            <option value="PK-04">PK-04 • Parcelle Ouest</option>
+        </select>
+
+        <button class="btn-predict" id="predictBtn">Prédire la meilleure culture</button>
+
+        <div class="result" id="result">
+            <div class="icon"><i class="fas fa-seedling"></i></div>
+            <div class="best-culture" id="cultureName">Maïs</div>
+            <div class="confidence">Score de compatibilité : <strong id="score">94%</strong></div>
+            <p>Ce sol est idéal pour cette culture selon les données actuelles.</p>
+            <a href="#" class="btn-reco" id="recoLink">Voir les recommandations détaillées</a>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER 100% IDENTIQUE À TA CAPTURE -->
+<footer class="main-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <h3>Smart Agro Smart Agro</h3>
+            <p>La plateforme intelligente qui combine IoT, IA et données satellitaires pour maximiser vos rendements tout en préservant l’environnement.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <h4>Navigation</h4>
+            <ul>
+                <li><a href="dashboard.html">Tableau de bord</a></li>
+                <li><a href="parcelles.html">Mes parcelles</a></li>
+                <li><a href="sensors.html">Capteurs IoT</a></li>
+                <li><a href="prediction.html">Prédictions IA</a></li>
+                <li><a href="recommandations.html">Recommandations</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-links">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="aide.html">Centre d’aide</a></li>
+                <li><a href="#">Documentation</a></li>
+                <li><a href="#">Tutoriels vidéo</a></li>
+                <li><a href="#">Contact agronome</a></li>
+                <li><a href="#">Statut du service</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-newsletter">
+            <h4>Restez informé</h4>
+            <p>Recevez les alertes météo, conseils culturaux et nouveautés Smart Agro.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Votre email" required>
+                <button type="submit"><i class="fas fa-arrow-right"></i></button>
+            </form>
+            <small>Zéro spam – on promet !</small>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-bottom-content">
+            <p>© 2025 Smart Agro – Tous droits réservés.</p>
+            <div class="legal-links">
+                <a href="#">Conditions d’utilisation</a>
+                <span>•</span>
+                <a href="#">Politique de confidentialité</a>
+                <span>•</span>
+                <a href="#">Mentions légales</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const parcellesData = {
+        "PK-01": { N:20, P:15, K:10, H:25, T:26, pH:6.5 },
+        "PK-02": { N:10, P:8,  K:5,  H:12, T:22, pH:5.8 },
+        "PK-03": { N:8,  P:5,  K:4,  H:8,  T:20, pH:5.3 },
+        "PK-04": { N:25, P:20, K:15, H:28, T:27, pH:6.8 }
+    };
+
+    const getBestCulture = (d) => {
+        if (d.pH >= 6.0 && d.pH <= 7.0 && d.N >= 20 && d.H >= 20) return { name: "Maïs", score: 94 };
+        if (d.pH >= 5.8 && d.pH <= 6.8 && d.N >= 15) return { name: "Soja", score: 91 };
+        if (d.pH >= 6.2 && d.pH <= 7.2 && d.H >= 25) return { name: "Tournesol", score: 89 };
+        if (d.T <= 22 && d.N >= 10) return { name: "Blé tendre", score: 87 };
+        return { name: "Pomme de terre", score: 82 };
+    };
+
+    document.getElementById("predictBtn").addEventListener("click", () => {
+        const id = document.getElementById("parcelle").value;
+        if (!id) { alert("Veuillez sélectionner une parcelle !"); return; }
+
+        const data = parcellesData[id];
+        const result = getBestCulture(data);
+
+        document.getElementById("cultureName").textContent = result.name;
+        document.getElementById("score").textContent = result.score + "%";
+        document.getElementById("recoLink").href = `recommandations.html?parcelle=${id}&culture=${encodeURIComponent(result.name)}`;
+
+        document.getElementById("result").style.display = "block";
+        document.getElementById("result").scrollIntoView({ behavior: "smooth" });
+    });
+</script>
+</body>
+</html>

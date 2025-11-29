@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre d’aide - Smart Agro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* (même CSS que les pages précédentes) */
+        :root { --green:#2d8c44; --green-dark:#1a5c2b; --gray:#f8fbf8; --muted:#64748b; }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:var(--gray);color:#1e293b;line-height:1.6;}
+        .main-header{height:76px;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:1000;padding:0 40px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 12px rgba(0,0,0,0.06);}
+        .logo{display:flex;align-items:center;font-weight:700;font-size:26px;color:var(--green-dark);}
+        .logo img{height:44px;margin-right:14px;}
+        .search-bar{position:relative;width:340px;}
+        .search-bar input{width:100%;padding:12px 44px 12px 16px;border:1px solid #e2e8f0;border-radius:12px;background:#f1f5f9;outline:none;font-size:15px;}
+        .search-bar i{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#64748b;}
+        .menu{display:flex;gap:32px;}
+        .menu a{color:#334155;text-decoration:none;font-weight:500;position:relative;padding:8px 0;}
+        .menu a:hover,.menu a.active{color:var(--green);}
+        .menu a::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;background:var(--green);transition:0.3s;transform:translateX(-50%);}
+        .menu a:hover::after,.menu a.active::after{width:100%;}
+        .logout-btn{background:var(--green);color:white;border:none;padding:10px 20px;border-radius:10px;font-weight:600;cursor:pointer;transition:0.3s;}
+        .logout-btn:hover{background:var(--green-dark);transform:translateY(-2px);}
+        .container{max-width:1100px;margin:3rem auto;padding:0 2rem;}
+        .card{background:white;border-radius:20px;padding:2.5rem;box-shadow:0 15px 40px rgba(0,0,0,0.08);}
+        h1{font-size:2.6rem;color:var(--green-dark);text-align:center;margin-bottom:1rem;}
+        .subtitle{color:var(--muted);text-align:center;margin-bottom:3rem;}
+        .faq{margin-bottom:2rem;}
+        .faq-question{background:#e8f5e9;padding:1.5rem;border-radius:14px;cursor:pointer;font-weight:600;color:var(--green-dark);}
+        .faq-question:hover{background:#d4edda;}
+        .faq-answer{padding:1.5rem;background:white;border-radius:0 0 14px 14px;border:1px solid #e8f5e9;margin-top:-10px;display:none;}
+        .faq-answer.show{display:block;}
+        .contact{margin-top:4rem;text-align:center;}
+        .contact a{color:var(--green);font-weight:600;text-decoration:none;}
+        .contact a:hover{text-decoration:underline;}
+        .main-footer{background:#1e4d2b;color:white;padding-top:80px;margin-top:120px;}
+        /* (footer identique) */
+        .footer-content{max-width:1320px;margin:0 auto;padding:0 40px 60px;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:40px;}
+        .footer-brand h3{font-size:26px;font-weight:700;margin-bottom:12px;}
+        .social-links a{color:white !important;background:rgba(255,255,255,0.15);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;margin-right:10px;font-size:18px;transition:0.3s;}
+        .social-links a:hover{background:rgba(255,255,255,0.3);transform:translateY(-3px);}
+        .footer-links h4{margin-bottom:20px;position:relative;font-size:18px;}
+        .footer-links h4::after{content:'';position:absolute;bottom:-8px;left:0;width:40px;height:3px;background:#a5e6a3;}
+        .footer-links a{color:rgba(255,255,255,0.8);text-decoration:none;display:block;padding:10px 0;}
+        .footer-links a:hover{color:white;padding-left:8px;}
+        .newsletter-form{display:flex;margin-top:16px;}
+        .newsletter-form input{flex:1;padding:14px 16px;border:none;border-radius:30px 0 0 30px;}
+        .newsletter-form button{background:#4caf50;color:white;border:none;padding:0 22px;border-radius:0 30px 30px 0;}
+        .footer-bottom{background:rgba(0,0,0,0.2);padding:25px 40px;text-align:center;font-size:14px;}
+        .footer-bottom-content{max-width:1320px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center;}
+        .legal-links a{color:rgba(255,255,255,0.7);text-decoration:none;}
+        .legal-links a:hover{color:white;text-decoration:underline;}
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="logo"><img src="logo.png" alt="Smart Agro"><span>Smart Agro</span></div>
+    <div class="search-bar"><input type="text" placeholder="Rechercher…"><i class="fas fa-search"></i></div>
+    <nav class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="capteurs.html">Capteurs</a>
+        <a href="parcelles.html">Parcelles</a>
+        <a href="#" class="active">Aide</a>
+    </nav>
+    <button class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h1>Centre d’aide</h1>
+        <p class="subtitle">Trouvez rapidement les réponses à vos questions</p>
+
+        <div class="faq">
+            <div class="faq-question" onclick="toggleAnswer(this)">Comment ajouter une parcelle ?</div>
+            <div class="faq-answer">Cliquez sur "Parcelles" → "Nouvelle parcelle" → remplissez le nom et la surface → validez. C’est tout !</div>
+        </div>
+
+        <div class="faq">
+            <div class="faq-question" onclick="toggleAnswer(this)">Où voir les données de mes capteurs ?</div>
+            <div class="faq-answer">Allez dans "Capteurs" pour voir tous vos capteurs en temps réel. Les données se mettent à jour automatiquement.</div>
+        </div>
+
+        <div class="faq">
+            <div class="faq-question" onclick="toggleAnswer(this)">Comment fonctionne la prédiction de culture ?</div>
+            <div class="faq-answer">Sélectionnez une parcelle → cliquez sur "Prédire" → l’IA analyse NPK, pH, humidité et température → vous obtenez la meilleure culture + recommandations.</div>
+        </div>
+
+        <div class="faq">
+            <div class="faq-question" onclick="toggleAnswer(this)">Puis-je exporter mes données ?</div>
+            <div class="faq-answer">Oui ! Sur chaque page, cliquez sur l’icône PDF en haut à droite pour télécharger un rapport complet.</div>
+        </div>
+
+        <div class="contact">
+            <p>Une question ? <a href="mailto:support@smartagro.fr">Contactez-nous</a> — réponse sous 24h</p>
+        </div>
+    </div>
+</div>
+
+<footer class="main-footer">
+    <!-- (même footer que les autres pages) -->
+    <div class="footer-content">
+        <div class="footer-brand"><h3>Smart Agro Smart Agro</h3><p>La plateforme intelligente qui combine IoT, IA et données satellitaires...</p>
+            <div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+        </div>
+        <div class="footer-links">
+            <h4>Navigation</h4>
+            <ul>
+                <li><a href="#">Tableau de bord</a></li>
+                <li><a href="parcelles.html">Mes parcelles</a></li>
+                <li><a href="sensors.html">Capteurs IoT</a></li>
+                <li><a href="prediction.html">Prédictions IA</a></li>
+                <li><a href="#">Recommandations</a></li>
+            </ul>
+        </div>
+  
+        <div class="footer-links">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="aide.html">Centre d’aide</a></li>
+                <li><a href="#">Documentation</a></li>
+                <li><a href="#">Tutoriels vidéo</a></li>
+                <li><a href="#">Contact agronome</a></li>
+                <li><a href="#">Statut du service</a></li>
+            </ul>
+        </div>
+        <div class="footer-newsletter"><h4>Restez informé</h4><p>Alertes météo et conseils</p><form class="newsletter-form"><input type="email" placeholder="Votre email"><button type="submit"><i class="fas fa-arrow-right"></i></button></form></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-bottom-content"><p>© 2025 Smart Agro – Tous droits réservés.</p><div class="legal-links"><a href="#">Conditions d’utilisation</a> • <a href="#">Politique de confidentialité</a> • <a href="#">Mentions légales</a></div></div></div>
+</footer>
+
+<script>
+function toggleAnswer(el) {
+    const answer = el.nextElementSibling;
+    answer.classList.toggle('show');
+}
+</script>
+</body>
+</html>

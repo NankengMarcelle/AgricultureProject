@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcelles Agricoles | Smart Agro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2d8c44;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --warning: #ff9800;
+            --danger: #e53935;
+            --success: #43a047;
+            --bg: #f8fbf8;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 8px 25px rgba(0,0,0,0.08);
+            --radius: 18px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 30px 20px;
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; }
+
+        .header-page {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        h1 { font-size: 34px; font-weight: 700; color: var(--primary-dark); }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(45,140,68,0.15);
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .parcelles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 28px;
+        }
+
+        .parcelle-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            border: 1px solid var(--border);
+        }
+
+        .parcelle-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .card-header {
+            padding: 20px 24px 16px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+        }
+
+        .parcelle-name { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+        .parcelle-id { font-size: 14px; opacity: 0.9; }
+
+        .card-body { padding: 24px; }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label { font-size: 13px; color: var(--text-light); margin-bottom: 4px; }
+        .info-value { font-size: 18px; font-weight: 600; color: var(--text); }
+
+        .progress {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.6s ease;
+        }
+
+        .progress-humidity { background: #2196F3; }
+        .progress-n { background: #4caf50; }
+        .progress-p { background: #ff9800; }
+        .progress-k { background: #9c27b0; }
+
+        /* === NOUVEAU : CULTURE PRÉDITE === */
+        .prediction {
+            background: linear-gradient(135deg, #fff8e1, #fff3e0);
+            border-left: 5px solid #ffb300;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .prediction-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #e65100;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .prediction-crop {
+            font-size: 24px;
+            font-weight: 700;
+            color: #e65100;
+            margin: 4px 0;
+        }
+
+        .confidence {
+            font-size: 14px;
+            color: #f57c00;
+            font-weight: 600;
+        }
+
+        /* Couleurs différentes selon la culture */
+        .crop-ble { background: linear-gradient(135deg, #fffde7, #fff8e1); border-left-color: #fbc02d; }
+        .crop-mais { background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border-left-color: #43a047; }
+        .crop-colza { background: linear-gradient(135deg, #fff3e0, #fff8e1); border-left-color: #ffb300; }
+        .crop-soja { background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-left-color: #1e88e5; }
+
+        /* Capteurs */
+        .capteurs { margin: 20px 0; }
+        .capteurs-title { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+        .capteur-list { display: flex; flex-wrap: wrap; gap: 10px; }
+        .capteur {
+            background: #f1f8f2;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Recommandations */
+        .recommandations { margin-top: 20px; padding-top: 20px; border-top: 1px dashed #ddd; }
+        .reco-title { font-size: 15px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .reco-item {
+            background: #fff8e1;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--warning);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .reco-item.critique { background: #ffebee; border-left-color: var(--danger); }
+        .reco-item.bonne { background: #e8f5e9; border-left-color: var(--success); }
+
+        @media (max-width: 768px) {
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-page">
+        <h1>Liste des Parcelles</h1>
+        <a href="dashboard.html" class="back-btn">
+            Retour au Dashboard
+        </a>
+    </div>
+
+    <div class="parcelles-grid">
+
+        <!-- Parcelle 1 -->
+        <div class="parcelle-card">
+            <div class="card-header">
+                <div class="parcelle-name">Parcelle Nord</div>
+                <div class="parcelle-id">ID : PK-01 • 2.3 ha</div>
+            </div>
+            <div class="card-body">
+                <div class="info-grid">
+                    <div class="info-item"><div class="info-label">Azote (N)</div><div class="info-value">12 mg/kg</div><div class="progress"><div class="progress-bar progress-n" style="width: 75%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Phosphore (P)</div><div class="info-value">8 mg/kg</div><div class="progress"><div class="progress-bar progress-p" style="width: 60%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Potassium (K)</div><div class="info-value">15 mg/kg</div><div class="progress"><div class="progress-bar progress-k" style="width: 85%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Humidité</div><div class="info-value">23%</div><div class="progress"><div class="progress-bar progress-humidity" style="width: 23%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Température</div><div class="info-value">28°C</div></div>
+                    <div class="info-item"><div class="info-label">pH sol</div><div class="info-value">6.4</div></div>
+                </div>
+
+                <!-- Culture prédite -->
+                <div class="prediction crop-ble">
+                    <div class="prediction-title">Culture prédite par l’IA</div>
+                    <div class="prediction-crop">Blé tendre</div>
+                    <div class="confidence">Confiance : 92 %</div>
+                </div>
+
+                <div class="capteurs">
+                    <div class="capteurs-title">Capteurs utilisés</div>
+                    <div class="capteur-list">
+                        <span class="capteur">ST-101</span>
+                        <span class="capteur">HUM-03</span>
+                        <span class="capteur">TEMP-08</span>
+                    </div>
+                </div>
+
+                <div class="recommandations">
+                    <div class="reco-title">Recommandations</div>
+                    <div class="reco-item bonne">Idéal pour le blé : semis dans 10-15 jours</div>
+                    <div class="reco-item">Apport conseillé : 40 kg/ha d’azote</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parcelle 2 -->
+        <div class="parcelle-card">
+            <div class="card-header" style="background: linear-gradient(135deg, #ff9800, #ffb74d);">
+                <div class="parcelle-name">Zone Est</div>
+                <div class="parcelle-id">ID : PK-02 • 1.8 ha • Attention</div>
+            </div>
+            <div class="card-body">
+                <div class="info-grid">
+                    <div class="info-item"><div class="info-label">Azote</div><div class="info-value">7 mg/kg</div><div class="progress"><div class="progress-bar progress-n" style="width: 40%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Phosphore</div><div class="info-value">5 mg/kg</div><div class="progress"><div class="progress-bar progress-p" style="width: 35%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Potassium</div><div class="info-value">10 mg/kg</div><div class="progress"><div class="progress-bar progress-k" style="width: 55%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Humidité</div><div class="info-value">12%</div><div class="progress"><div class="progress-bar progress-humidity" style="width: 12%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Température</div><div class="info-value">25°C</div></div>
+                    <div class="info-item"><div class="info-label">pH</div><div class="info-value">5.9</div></div>
+                </div>
+
+                <div class="prediction crop-colza">
+                    <div class="prediction-title">Culture prédite par l’IA</div>
+                    <div class="prediction-crop">Colza</div>
+                    <div class="confidence">Confiance : 87 %</div>
+                </div>
+
+                <div class="capteurs">
+                    <div class="capteurs-title">Capteurs utilisés</div>
+                    <div class="capteur-list">
+                        <span class="capteur">ST-205</span>
+                        <span class="capteur">HUM-07 (batterie faible)</span>
+                    </div>
+                </div>
+
+                <div class="recommandations">
+                    <div class="reco-title">Recommandations</div>
+                    <div class="reco-item critique">Irrigation urgente (humidité trop basse)</div>
+                    <div class="reco-item">Analyse NPK complémentaire conseillée</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parcelle 3 -->
+        <div class="parcelle-card">
+            <div class="card-header" style="background: linear-gradient(135deg, #e53935, #f44336);">
+                <div class="parcelle-name">Bloc Sud</div>
+                <div class="parcelle-id">ID : PK-03 • 3.4 ha • Critique</div>
+            </div>
+            <div class="card-body">
+                <!-- (mêmes infos que dans ton tableau) -->
+                <div class="info-grid">
+                    <div class="info-item"><div class="info-label">Azote</div><div class="info-value">5 mg/kg</div><div class="progress"><div class="progress-bar progress-n" style="width: 25%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Phosphore</div><div class="info-value">4 mg/kg</div><div class="progress"><div class="progress-bar progress-p" style="width: 20%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Potassium</div><div class="info-value">8 mg/kg</div><div class="progress"><div class="progress-bar progress-k" style="width: 40%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Humidité</div><div class="info-value">8%</div><div class="progress"><div class="progress-bar progress-humidity" style="width: 8%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Température</div><div class="info-value">22°C</div></div>
+                    <div class="info-item"><div class="info-label">pH</div><div class="info-value">5.1</div></div>
+                </div>
+
+                <div class="prediction crop-soja">
+                    <div class="prediction-title">Culture prédite par l’IA</div>
+                    <div class="prediction-crop">Soja</div>
+                    <div class="confidence">Confiance : 78 %</div>
+                </div>
+
+                <div class="capteurs">
+                    <div class="capteurs-title">Capteurs utilisés</div>
+                    <div class="capteur-list">
+                        <span class="capteur">ST-312</span>
+                        <span class="capteur">PH-09</span>
+                    </div>
+                </div>
+
+                <div class="recommandations">
+                    <div class="reco-title">Recommandations</div>
+                    <div class="reco-item critique">Correction pH urgente (trop acide)</div>
+                    <div class="reco-item critique">Fertilisation NPK nécessaire</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parcelle 4 -->
+        <div class="parcelle-card">
+            <div class="card-header">
+                <div class="parcelle-name">Zone Maïs</div>
+                <div class="parcelle-id">ID : PK-04 • 2.9 ha</div>
+            </div>
+            <div class="card-body">
+                <div class="info-grid">
+                    <div class="info-item"><div class="info-label">Azote</div><div class="info-value">14 mg/kg</div><div class="progress"><div class="progress-bar progress-n" style="width: 90%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Phosphore</div><div class="info-value">9 mg/kg</div><div class="progress"><div class="progress-bar progress-p" style="width: 70%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Potassium</div><div class="info-value">16 mg/kg</div><div class="progress"><div class="progress-bar progress-k" style="width: 95%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Humidité</div><div class="info-value">25%</div><div class="progress"><div class="progress-bar progress-humidity" style="width: 25%"></div></div></div>
+                    <div class="info-item"><div class="info-label">Température</div><div class="info-value">29°C</div></div>
+                    <div class="info-item"><div class="info-label">pH</div><div class="info-value">6.8</div></div>
+                </div>
+
+                <div class="prediction crop-mais">
+                    <div class="prediction-title">Culture prédite par l’IA</div>
+                    <div class="prediction-crop">Maïs grain</div>
+                    <div class="confidence">Confiance : 95 %</div>
+                </div>
+
+                <div class="capteurs">
+                    <div class="capteurs-title">Capteurs utilisés</div>
+                    <div class="capteur-list">
+                        <span class="capteur">ST-420</span>
+                        <span class="capteur">HUM-15</span>
+                        <span class="capteur">TEMP-22</span>
+                    </div>
+                </div>
+
+                <div class="recommandations">
+                    <div class="reco-title">Recommandations</div>
+                    <div class="reco-item bonne">Conditions parfaites pour le maïs !</div>
+                    <div class="reco-item">Semis recommandé dès maintenant</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

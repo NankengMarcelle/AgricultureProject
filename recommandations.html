@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommandations Culturales - Smart Agro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #2d8c44;
+            --green-dark: #1a5c2b;
+            --green-light: #e8f5e9;
+            --gray: #f8fbf8;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: 'Inter', sans-serif; background: #1e293b; background: var(--gray); line-height: 1.6; }
+
+        /* === HEADER (identique à tes autres pages) === */
+        .main-header {
+            height: 76px;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky; top: 0; z-index: 1000;
+            padding: 0 40px;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .logo { display: flex; align-items: center; font-weight: 700; font-size: 26px; color: var(--green-dark); }
+        .logo img { height: 44px; margin-right: 14px; }
+        .search-bar { position: relative; width: 340px; }
+        .search-bar input { width: 100%; padding: 12px 44px 12px 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f1f5f9; outline: none; font-size: 15px; }
+        .search-bar i { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: #64748b; }
+        .menu a { color: #334155; text-decoration: none; font-weight: 500; margin: 0 16px; position: relative; }
+        .menu a:hover, .menu a.active { color: var(--green); }
+        .menu a::after { content: ''; position: absolute; bottom: -6px; left: 50%; width: 0; height: 2px; background: var(--green); transition: 0.3s; transform: translateX(-50%); }
+        .menu a:hover::after, .menu a.active::after { width: 100%; }
+        .logout-btn {
+            background: var(--green); color: white; border: none; padding: 10px 20px;
+            border-radius: 10px; font-weight: 600; cursor: pointer; transition: 0.3s;
+        }
+        .logout-btn:hover { background: var(--green-dark); transform: translateY(-2px); }
+
+        /* === CONTENU === */
+        .container { max-width: 1100px; margin: 3rem auto; padding: 0 2rem; }
+        .card { background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+        .header-card {
+            background: linear-gradient(135deg, var(--green), #4caf50);
+            color: white; padding: 2rem; border-radius: 16px; text-align: center; margin-bottom: 2rem;
+        }
+        .header-card h1 { font-size: 2.4rem; margin-bottom: 0.5rem; }
+        .header-card p { opacity: 0.95; font-size: 1.1rem; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+        @media (max-width: 868px) { .grid { grid-template-columns: 1fr; } }
+
+        .recommendation-box {
+            background: var(--green-light); padding: 1.8rem; border-radius: 14px;
+            border-left: 6px solid var(--green); margin-bottom: 1.5rem;
+        }
+        .recommendation-box h3 {
+            color: var(--green-dark); margin-bottom: 1rem; font-size: 1.4rem;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .weather { background: #e3f2fd; padding: 1.5rem; border-radius: 14px; }
+        .weather h3 { color: #1565c0; margin-bottom: 1rem; }
+        .weather-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; text-align: center; }
+        .day { font-size: 0.9rem; }
+        .temp { font-weight: 600; color: #1565c0; }
+        .weather-icon { font-size: 2rem; }
+
+        .alert-success {
+            background: white; background: #d4edda; color: #155724;
+            padding: 1rem; border-radius: 10px; border: 1px solid #c3e6cb; margin-bottom: 2rem;
+        }
+
+        /* === FOOTER (exactement comme ta capture) === */
+        /* (le même que dans prediction.html – je le remets ici pour que la page soit autonome) */
+        .main-footer { background: #1e4d2b; color: white; padding-top: 80px; margin-top: 120px; }
+        .footer-content { max-width: 1320px; margin: 0 auto; padding: 0 40px 60px; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; }
+        .footer-brand h3 { font-size: 26px; font-weight: 700; margin-bottom: 12px; }
+        .footer-brand p { opacity: 0.9; line-height: 1.7; margin-bottom: 20px; }
+        .social-links a { color: white !important; background: rgba(255,255,255,0.15); width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 10px; font-size: 18px; transition: 0.3s; }
+        .social-links a:hover { background: rgba(255,255,255,0.3); transform: translateY(-3px); }
+        .footer-links h4 { margin-bottom: 20px; position: relative; font-size: 18px; font-weight: 600; }
+        .footer-links h4::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 40px; height: 3px; background: #a5e6a3; border-radius: 2px; }
+        .footer-links a { color: rgba(255,255,255,0.8); text-decoration: none; display: block; padding: 10px 0; transition: 0.3s; }
+        .footer-links a:hover { color: white; padding-left: 8px; }
+        .newsletter-form { display: flex; margin-top: 16px; }
+        .newsletter-form input { flex: 1; padding: 14px 16px; border: none; border-radius: 30px 0 0 30px; font-size: 15px; }
+        .newsletter-form button { background: #4caf50; color: white; border: none; padding: 0 22px; border-radius: 0 30px 30px 0; cursor: pointer; }
+        .footer-bottom { background: rgba(0,0,0,0.2); padding: 25px 40px; text-align: center; font-size: 14px; }
+        .footer-bottom-content { max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .legal-links a { color: rgba(255,255,255,0.7); text-decoration: none; }
+        .legal-links a:hover { color: white; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+    <div class="logo">
+        <img src="logo.png" alt="Smart Agro">
+        <span>Smart Agro</span>
+    </div>
+    <div class="search-bar">
+        <input type="text" placeholder="Rechercher une parcelle, capteur…">
+        <i class="fas fa-search"></i>
+    </div>
+    <nav class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="capteurs.html">Capteurs</a>
+        <a href="parcelles.html">Parcelles</a>
+        <a href="profil.html">Profil</a>
+        <a href="about.html">About Us</a>
+    </nav>
+    <button class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Déconnexion
+    </button>
+</header>
+
+<div class="container">
+    <div class="card">
+        <div class="header-card">
+            <h1 id="title">Recommandations pour Maïs</h1>
+            <p id="subtitle">Parcelle <strong>PK-01</strong> • Prédiction IA du 29 novembre 2025</p>
+        </div>
+
+        <div class="alert-success">
+            <strong>Félicitations !</strong> Le système expert confirme que le <strong>Maïs</strong> est la culture optimale pour cette parcelle avec un score de compatibilité de <strong>94%</strong>.
+        </div>
+
+        <div class="grid">
+            <!-- Colonne gauche : Recommandations -->
+            <div>
+                <div class="recommendation-box">
+                    <h3><i class="fas fa-seedling"></i> Date optimale de semis</h3>
+                    <p><strong>Recommandée : 15 au 25 avril 2026</strong><br>
+                    Températures prévues > 12°C dès le 18 avril → parfait pour la levée.</p>
+                </div>
+
+                <div class="recommendation-box">
+                    <h3><i class="fas fa-tint"></i> Irrigation</h3>
+                    <p>Besoin estimé : <strong>320 mm</strong> sur le cycle.<br>
+                    Pluies prévues cette semaine : 42 mm → <strong>compléter avec 2 tours d’irrigation</strong> les 10 premiers jours.</p>
+                </div>
+
+                <div class="recommendation-box">
+                    <h3><i class="fas fa-prescription-bottle-alt"></i> Fertilisation azotée</h3>
+                    <p>Apport recommandé : <strong>180 unités N/ha</strong><br>
+                    → 80 u. en fond + 60 u. au stade 6 feuilles + 40 u. au stade 10 feuilles</p>
+                </div>
+
+                <div class="recommendation-box">
+                    <h3><i class="fas fa-bug"></i> Risques phytosanitaires</h3>
+                    <p>Attention aux <strong>pyrales du maïs</strong> prévue en juin.<br>
+                    → Surveillance à partir du 5 juin + pièges à phéromones recommandés.</p>
+                </div>
+            </div>
+
+            <!-- Colonne droite : Météo 7 jours -->
+            <div>
+                <div class="weather">
+                    <h3><i class="fas fa-cloud-sun"></i> Prévisions météo – 7 jours</h3>
+                    <div class="weather-grid" id="weatherForecast">
+                        <!-- Rempli par JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER IDENTIQUE À TA CAPTURE -->
+<footer class="main-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <h3>Smart Agro Smart Agro</h3>
+            <p>La plateforme intelligente qui combine IoT, IA et données satellitaires pour maximiser vos rendements tout en préservant l’environnement.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <h4>Navigation</h4>
+            <ul>
+                <li><a href="dashboard.html">Tableau de bord</a></li>
+                <li><a href="parcelles.html">Mes parcelles</a></li>
+                <li><a href="sensors.html">Capteurs IoT</a></li>
+                <li><a href="prediction.html">Prédictions IA</a></li>
+                <li><a href="recommandations.html">Recommandations</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-links">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="aide.html">Centre d’aide</a></li>
+                <li><a href="#">Documentation</a></li>
+                <li><a href="#">Tutoriels vidéo</a></li>
+                <li><a href="#">Contact agronome</a></li>
+                <li><a href="#">Statut du service</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-newsletter">
+            <h4>Restez informé</h4>
+            <p>Recevez les alertes météo, conseils culturaux et nouveautés Smart Agro.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Votre email" required>
+                <button type="submit"><i class="fas fa-arrow-right"></i></button>
+            </form>
+            <small>Zéro spam – on promet !</small>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-bottom-content">
+            <p>© 2025 Smart Agro – Tous droits réservés.</p>
+            <div class="legal-links">
+                <a href="#">Conditions d’utilisation</a> <span>•</span>
+                <a href="#">Politique de confidentialité</a> <span>•</span>
+                <a href="#">Mentions légales</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Récupération des paramètres URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const parcelle = urlParams.get('parcelle') || 'PK-01';
+    const culture = decodeURIComponent(urlParams.get('culture') || 'Maïs');
+
+    document.getElementById('title').innerHTML = `Recommandations pour ${culture}`;
+    document.getElementById('subtitle').innerHTML = `Parcelle <strong>${parcelle}</strong> • Prédiction IA du ${new Date().toLocaleDateString('fr-FR')}`;
+
+    // Météo fictive réaliste sur 7 jours (tu peux la remplacer par une API OpenWeather plus tard)
+    const weatherData = [
+        { day: "Aujourd'hui", icon: "fas fa-sun", temp: "18°C", rain: "0mm" },
+        { day: "Demain", icon: "fas fa-cloud", temp: "16°C", rain: "3mm" },
+        { day: "Jeu", icon: "fas fa-cloud-rain", temp: "14°C", rain: "12mm" },
+        { day: "Ven", icon: "fas fa-cloud-sun", temp: "17°C", rain: "2mm" },
+        { day: "Sam", icon: "fas fa-sun", temp: "20°C", rain: "0mm" },
+        { day: "Dim", icon: "fas fa-sun", temp: "21°C", rain: "0mm" },
+        { day: "Lun", icon: "fas fa-cloud-sun", temp: "19°C", rain: "1mm" }
+    ];
+
+    const forecastDiv = document.getElementById('weatherForecast');
+    weatherData.forEach(d => {
+        const div = document.createElement('div');
+        div.innerHTML = `
+            <div class="weather-icon"><i class="${d.icon}"></i></div>
+            <div class="day">${d.day}</div>
+            <div class="temp">${d.temp}</div>
+            <small>${d.rain}</small>
+        `;
+        forecastDiv.appendChild(div);
+    });
+</script>
+</body>
+</html>

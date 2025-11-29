@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Profil - Smart Agro</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --green: #2d8c44;
+        --green-dark: #1a5c2b;
+        --green-light: #e8f5e9;
+        --gray: #f8fbf8;
+        --muted: #64748b;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Inter',sans-serif;background:var(--gray);color:#1e293b;line-height:1.6;}
+    
+    /* === HEADER (identique à toutes tes pages) === */
+    .main-header{height:76px;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:1000;padding:0 40px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 12px rgba(0,0,0,0.06);}
+    .logo{display:flex;align-items:center;font-weight:700;font-size:26px;color:var(--green-dark);}
+    .logo img{height:44px;margin-right:14px;}
+    .search-bar{position:relative;width:340px;}
+    .search-bar input{width:100%;padding:12px 44px 12px 16px;border:1px solid #e2e8f0;border-radius:12px;background:#f1f5f9;outline:none;font-size:15px;}
+    .search-bar i{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#64748b;}
+    .menu{display:flex;gap:32px;}
+    .menu a{color:#334155;text-decoration:none;font-weight:500;position:relative;padding:8px 0;}
+    .menu a:hover,.menu a.active{color:var(--green);}
+    .menu a::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;background:var(--green);transition:0.3s;transform:translateX(-50%);}
+    .menu a:hover::after,.menu a.active::after{width:100%;}
+    .logout-btn{background:var(--green);color:white;border:none;padding:10px 20px;border-radius:10px;font-weight:600;cursor:pointer;transition:0.3s;}
+    .logout-btn:hover{background:var(--green-dark);transform:translateY(-2px);}
+
+    /* === CONTENU PROFIL === */
+    .container{max-width:1000px;margin:3rem auto;padding:0 2rem;}
+    .profile-grid{display:grid;grid-template-columns:1fr 2fr;gap:2.5rem;}
+    @media(max-width:868px){.profile-grid{grid-template-columns:1fr;}}
+    .card{background:white;border-radius:20px;padding:2.5rem;box-shadow:0 15px 40px rgba(0,0,0,0.08);}
+    .profile-header{text-align:center;background:linear-gradient(135deg,var(--green),#4caf50);color:white;padding:2.5rem;border-radius:20px;margin-bottom:2rem;}
+    .avatar{width:120px;height:120px;border-radius:50%;border:6px solid white;box-shadow:0 10px 30px rgba(0,0,0,0.2);margin-bottom:1rem;}
+    .profile-header h1{font-size:2.4rem;margin:0.5rem 0;}
+    .profile-header p{margin:0.3rem 0;opacity:0.95;}
+
+    .info-item{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid #eee;}
+    .info-item:last-child{border:none;}
+    .info-item i{width:36px;height:36px;background:var(--green-light);color:var(--green-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+    .info-item strong{min-width:140px;color:var(--green-dark);}
+
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;margin:2rem 0;}
+    .stat-card{background:var(--green-light);padding:1.8rem;border-radius:16px;text-align:center;border-left:5px solid var(--green);}
+    .stat-card h3{font-size:2.2rem;color:var(--green-dark);margin:0.5rem 0;}
+    .stat-card p{color:var(--muted);font-size:1rem;}
+
+    .btn-edit{background:var(--green);color:white;padding:0.9rem 2rem;border:none;border-radius:12px;font-weight:600;cursor:pointer;transition:0.3s;}
+    .btn-edit:hover{background:var(--green-dark);transform:translateY(-3px);}
+
+    .main-footer {
+    margin-top: 120px;
+    background: linear-gradient(135deg, #1e4d2b 0%, #2d8c44 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    pointer-events: none;
+}
+
+.footer-content {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 80px 20px 60px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.logo-footer {
+    display: flex;
+    align-items: center;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.logo-img {
+    height: 46px;
+    margin-right: 14px;
+}
+
+.footer-desc {
+    font-size: 15px;
+    opacity: 0.9;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border-radius: 12px;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: var(--primary-light);
+    transform: translateY(-4px);
+}
+
+.footer-links h4 {
+    font-size: 18px;
+    margin-bottom: 24px;
+    font-weight: 600;
+    position: relative;
+}
+
+.footer-links h4::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--primary-light);
+    border-radius: 3px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 15px;
+    display: block;
+    padding: 8px 0;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+    padding-left: 8px;
+}
+
+.newsletter-form {
+    display: flex;
+    margin-top: 16px;
+    margin-bottom: 12px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 12px 0 0 12px;
+    font-size: 15px;
+    outline: none;
+}
+
+.newsletter-form button {
+    background: var(--primary-light);
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 0 12px 12px 0;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.newsletter-form button:hover {
+    background: #66bb6a;
+}
+
+.footer-newsletter small {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 30px 20px 20px;
+}
+
+.footer-bottom-content {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.legal-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+}
+
+.legal-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+    <div class="logo"><img src="logo.png" alt="Smart Agro"><span>Smart Agro</span></div>
+    <div class="search-bar"><input type="text" placeholder="Rechercher une parcelle…"><i class="fas fa-search"></i></div>
+    <nav class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="capteurs.html">Capteurs</a>
+        <a href="parcelles.html">Parcelles</a>
+        <a href="profil.html" class="active">Profil</a>
+        <a href="about.html">About Us</a>
+    </nav>
+    <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+</header>
+
+<div class="container">
+    <div class="profile-grid">
+        <!-- COLONNE GAUCHE : Avatar + Infos principales -->
+        <div>
+            <div class="card profile-header">
+                <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="Photo de profil" class="avatar">
+                <h1 id="userName">Jean Dupont</h1>
+                <p>Agriculteur depuis 2018</p>
+                <p><i class="fas fa-map-marker-alt"></i> Région Centre-Val de Loire, France</p>
+                <button class="btn-edit" onclick="editProfile()">Modifier le profil</button>
+            </div>
+
+            <div class="card">
+                <h2>Mes informations</h2>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong><br>
+                        <span id="userEmail">jean.dupont@ferme.fr</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Téléphone</strong><br>
+                        +33 6 12 34 56 78
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-briefcase"></i>
+                    <div>
+                        <strong>Exploitation</strong><br>
+                        Ferme des Grands Champs
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div>
+                        <strong>Membre depuis</strong><br>
+                        Mars 2025
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLONNE DROITE : Stats + Activité -->
+        <div>
+            <div class="card">
+                <h2 style="margin-bottom:1.5rem;color:var(--green-dark);">Mes statistiques</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>12</h3>
+                        <p>Parcelles suivies</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>48</h3>
+                        <p>Capteurs actifs</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>27</h3>
+                        <p>Prédictions réalisées</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>94%</h3>
+                        <p>Score moyen IA</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top:2rem;">
+                <h2 style="margin-bottom:1.5rem;color:var(--green-dark);">Dernière activité</h2>
+                <p><strong>28 nov 2025</strong> – Prédiction Maïs sur PK-01 (94%)</p>
+                <p><strong>25 nov 2025</strong> – Ajout capteur humidité sur PK-02</p>
+                <p><strong>20 nov 2025</strong> – Création parcelle PK-04 (12 ha)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+    <!-- Vague décorative verte -->
+    <div class="footer-wave">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path fill="rgba(45, 140, 68, 0.12)" 
+                  d="M0,0 C280,80 720,120 1440,40 L1440,120 L0,120 Z"></path>
+        </svg>
+    </div>
+  
+    <div class="footer-content">
+        <!-- Colonne 1 : Logo + description -->
+        <div class="footer-brand">
+            <div class="logo-footer">
+                <img src="logo.png" alt="Smart Agro" class="logo-img">
+                <span>Smart Agro</span>
+            </div>
+            <p class="footer-desc">
+                La plateforme intelligente qui combine IoT, IA et données satellitaires pour maximiser vos rendements tout en préservant l’environnement.
+            </p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+  
+        <!-- Colonne 2 : Navigation -->
+        <div class="footer-links">
+            <h4>Navigation</h4>
+            <ul>
+                <li><a href="#">Tableau de bord</a></li>
+                <li><a href="parcelles.html">Mes parcelles</a></li>
+                <li><a href="sensors.html">Capteurs IoT</a></li>
+                <li><a href="prediction.html">Prédictions IA</a></li>
+                <li><a href="#">Recommandations</a></li>
+            </ul>
+        </div>
+  
+        <!-- Colonne 3 : Support -->
+        <div class="footer-links">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="aide.html">Centre d’aide</a></li>
+                <li><a href="#">Documentation</a></li>
+                <li><a href="#">Tutoriels vidéo</a></li>
+                <li><a href="#">Contact agronome</a></li>
+                <li><a href="#">Statut du service</a></li>
+            </ul>
+        </div>
+  
+        <!-- Colonne 4 : Newsletter -->
+        <div class="footer-newsletter">
+            <h4>Restez informé</h4>
+            <p>Recevez les alertes météo, conseils culturaux et nouveautés Smart Agro.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Votre email" required>
+                <button type="submit">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            <small>Zero spam – on promet !</small>
+        </div>
+    </div>
+  
+    <div class="footer-bottom">
+        <div class="footer-bottom-content">
+            <p>© 2025 <strong>Smart Agro</strong> – Tous droits réservés.</p>
+            <div class="legal-links">
+                <a href="#">Conditions d’utilisation</a>
+                <span>•</span>
+                <a href="#">Politique de confidentialité</a>
+                <span>•</span>
+                <a href="#">Mentions légales</a>
+            </div>
+        </div>
+    </div>
+  </footer>
+  
+
+<script>
+// Récupère les infos utilisateur depuis localStorage (ou met des valeurs par défaut)
+const user = JSON.parse(localStorage.getItem('smartagro_user') || '{"name":"Agriculteur","email":"email@exemple.com"}');
+document.getElementById('userName').textContent = user.name || "Mon Profil";
+document.getElementById('userEmail').textContent = user.email || "email@exemple.com";
+
+function editProfile() {
+    alert("Fonctionnalité en cours de développement !");
+}
+
+function logout() {
+    if(confirm("Voulez-vous vraiment vous déconnecter ?")) {
+        localStorage.removeItem('smartagro_loggedin');
+        localStorage.removeItem('smartagro_user');
+        window.location.href = 'login.html';
+    }
+}
+</script>
+</body>
+</html>

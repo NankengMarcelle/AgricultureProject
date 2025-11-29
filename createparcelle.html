@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer une parcelle - Smart Agro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --green: #2d8c44; --green-dark: #1a5c2b; --primary: #2d8c44;        /* ← AJOUTE ÇA */
+            --primary-dark: #1a5c2b;}
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f8fbf8; color: #222; line-height: 1.6; }
+        .main-header {
+            height: 76px;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary-dark);
+        }
+
+        .logo img {
+            height: 42px;
+            margin-right: 12px;
+        }
+
+        .search-bar {
+            position: relative;
+            width: 340px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 44px 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #f1f5f9;
+            outline: none;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .search-bar input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.15);
+        }
+
+        .search-bar i {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .menu {
+            display: flex;
+            gap: 32px;
+        }
+
+        .menu a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            position: relative;
+            padding: 8px 0;
+            transition: var(--transition);
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            color: var(--primary);
+        }
+
+        .menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background: var(--primary);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .menu a:hover::after,
+        .menu a.active::after {
+            width: 100%;
+        }
+
+        .logout-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(45, 140, 68, 0.3);
+        }
+
+        .logout-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34, 182, 71, 0.4);
+        }
+        .page-hero {
+            background: linear-gradient(rgba(45,140,68,0.92), rgba(45,140,68,0.95)), url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?q=80&w=2074');
+            background-size:cover; color:white; text-align:center; padding:5rem 2rem;
+        }
+        .page-hero h1 { font-size:2.8rem; }
+
+        .container { max-width:600px; margin:3rem auto; padding:0 1rem; }
+        .form-card {
+            background:white; padding:3rem; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.1);
+            text-align:center;
+        }
+        label { display:block; margin:1.5rem 0 0.5rem; font-weight:600; color:var(--green-dark); font-size:1.1rem; }
+        input {
+            width:100%; padding:1rem; border:2px solid #ddd; border-radius:10px; font-size:1.1rem;
+            transition:all 0.3s;
+        }
+        input:focus { outline:none; border-color:var(--green); box-shadow:0 0 0 4px rgba(45,140,68,0.15); }
+        .btn {
+            margin-top:2.5rem; background:var(--green); color:white; padding:1.1rem 2.5rem;
+            border:none; border-radius:10px; font-size:1.2rem; font-weight:600; cursor:pointer;
+            transition:all 0.3s;
+        }
+        .btn:hover { background:var(--green-dark); transform:translateY(-3px); }
+
+        .main-footer {
+    margin-top: 120px;
+    background: linear-gradient(135deg, #1e4d2b 0%, #2d8c44 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    pointer-events: none;
+}
+
+.footer-content {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 80px 20px 60px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.logo-footer {
+    display: flex;
+    align-items: center;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.logo-img {
+    height: 46px;
+    margin-right: 14px;
+}
+
+.footer-desc {
+    font-size: 15px;
+    opacity: 0.9;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border-radius: 12px;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: var(--primary-light);
+    transform: translateY(-4px);
+}
+
+.footer-links h4 {
+    font-size: 18px;
+    margin-bottom: 24px;
+    font-weight: 600;
+    position: relative;
+}
+
+.footer-links h4::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--primary-light);
+    border-radius: 3px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 15px;
+    display: block;
+    padding: 8px 0;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+    padding-left: 8px;
+}
+
+.newsletter-form {
+    display: flex;
+    margin-top: 16px;
+    margin-bottom: 12px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 12px 0 0 12px;
+    font-size: 15px;
+    outline: none;
+}
+
+.newsletter-form button {
+    background: var(--primary-light);
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 0 12px 12px 0;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.newsletter-form button:hover {
+    background: #66bb6a;
+}
+
+.footer-newsletter small {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 30px 20px 20px;
+}
+
+.footer-bottom-content {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.legal-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+}
+
+.legal-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <img src="logo.png" alt="Smart Agro">
+            <span>Smart Agro</span>
+        </div>
+    
+        <div class="search-bar">
+            <input type="text" placeholder="Rechercher une parcelle, capteur…">
+            <i class="fas fa-search"></i>
+        </div>
+    
+        <nav class="menu">
+            <a href="#" class="active">Dashboard</a>
+            <a href="sensors.html">Capteurs</a>
+            <a href="createparcelle.html">Parcelles</a>
+            <a href="profil.html">Profil</a>
+            <a href="about.html">About Us</a>
+        </nav>
+    
+        <button class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Déconnexion
+        </button>
+    </header>
+
+    <section class="page-hero">
+        <h1>Nouvelle parcelle</h1>
+        <p>Deux clics et c’est fait !</p>
+    </section>
+
+    <div class="container">
+        <div class="form-card">
+            <form>
+                <div>
+                    <label>Nom de la parcelle</label>
+                    <input type="text" placeholder="Ex : Parcelle Nord" required>
+                </div>
+
+                <div>
+                    <label>Surface (hectares)</label>
+                    <input type="number" step="0.01" placeholder="12.50" required>
+                </div>
+
+                <button type="submit" class="btn">
+                    Créer la parcelle
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <!-- Vague décorative verte -->
+        <div class="footer-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path fill="rgba(45, 140, 68, 0.12)" 
+                      d="M0,0 C280,80 720,120 1440,40 L1440,120 L0,120 Z"></path>
+            </svg>
+        </div>
+      
+        <div class="footer-content">
+            <!-- Colonne 1 : Logo + description -->
+            <div class="footer-brand">
+                <div class="logo-footer">
+                    <img src="logo.png" alt="Smart Agro" class="logo-img">
+                    <span>Smart Agro</span>
+                </div>
+                <p class="footer-desc">
+                    La plateforme intelligente qui combine IoT, IA et données satellitaires pour maximiser vos rendements tout en préservant l’environnement.
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+      
+            <!-- Colonne 2 : Navigation -->
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#">Tableau de bord</a></li>
+                    <li><a href="parcelles.html">Mes parcelles</a></li>
+                    <li><a href="sensors.html">Capteurs IoT</a></li>
+                    <li><a href="prediction.html">Prédictions IA</a></li>
+                    <li><a href="#">Recommandations</a></li>
+                </ul>
+            </div>
+      
+            <!-- Colonne 3 : Support -->
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="aide.html">Centre d’aide</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Tutoriels vidéo</a></li>
+                    <li><a href="#">Contact agronome</a></li>
+                    <li><a href="#">Statut du service</a></li>
+                </ul>
+            </div>
+      
+            <!-- Colonne 4 : Newsletter -->
+            <div class="footer-newsletter">
+                <h4>Restez informé</h4>
+                <p>Recevez les alertes météo, conseils culturaux et nouveautés Smart Agro.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Votre email" required>
+                    <button type="submit">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+                <small>Zero spam – on promet !</small>
+            </div>
+        </div>
+      
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <p>© 2025 <strong>Smart Agro</strong> – Tous droits réservés.</p>
+                <div class="legal-links">
+                    <a href="#">Conditions d’utilisation</a>
+                    <span>•</span>
+                    <a href="#">Politique de confidentialité</a>
+                    <span>•</span>
+                    <a href="#">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+      </footer>
+</body>
+</html>
